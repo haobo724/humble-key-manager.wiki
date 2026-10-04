@@ -96,3 +96,21 @@ Steam 结果保存在 `steam.json`，仅以 Key 的 SHA-256 标识记录；日�
 ![Choice 月包](https://raw.githubusercontent.com/haobo724/humble-key-manager/main/assets/screenshots/choice.png)
 
 ![筛选](https://raw.githubusercontent.com/haobo724/humble-key-manager/main/assets/screenshots/filter.png)
+
+## 中国地区激活限制
+
+列表新增「中国激活」列，读取 Humble 订单每条 Key 的 `exclusive_countries` 和 `disallowed_countries`。限制针对具体订单的交付版本，不根据游戏名或 Steam 商店购买区域推断。
+
+| 状态 | 含义 |
+| --- | --- |
+| 中国可激活（HB 信息） | 地区字段完整，允许名单包含 CN（或只有禁止名单且不含 CN），禁止名单不含 CN |
+| 中国不可激活 | 禁止名单含 CN，或非空允许名单不含 CN |
+| 未标注锁区 | Humble 明确返回两份空名单 |
+| 未知 | 字段缺失、格式不正确，或缺少足够判断信息 |
+| 非 Steam | 当前地区核对只用于 Steam Key |
+
+CN 指中国大陆，HK / TW 不视为 CN。悬停可查看原始国家代码列表。筛选器可只看中国不可激活，或合并查看中国可激活与未标注锁区；CSV 也包含状态和两份地区名单。
+
+旧记录会用本地订单缓存补全，无需额外网络查询；之后扫描会读取最新字段。还没有分配到订单 Key 条目的月包游戏暂时没有这个信息。没有记录保持未知，不能保证激活成功；这项功能不试激活，也不会根据中国状态自动阻止其他地区 Steam 账号的激活。
+
+字段识别思路参考 [umaim/Humble-Key-Restriction](https://github.com/umaim/Humble-Key-Restriction)，原作者 Cloud，MIT 许可；数据直接来自 Humble，不向第三方提交 Key。
