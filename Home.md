@@ -8,4 +8,4 @@
 
 [项目主页](https://github.com/haobo724/humble-key-manager) · [下载运行包](https://github.com/haobo724/humble-key-manager/releases/latest)
 
-文档描述当前源码版功能。已发布的 v0.1.0 EXE 尚未包含最新的 CSV 开关、自定义标签、缺货分类和地区限制，下载时请看对应 Release 说明。
+v0.2 的 EXE 已包含 CSV 开关、自定义标签、缺货分类和中国地区激活限制。升级时保留本地数据目录，直接更换程序文件即可。

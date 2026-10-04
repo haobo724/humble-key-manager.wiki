@@ -35,7 +35,7 @@ uv run humble-bundle-keys-web --data-dir "你的数据目录" --no-open
 .\build-windows.ps1 -Edge
 ```
 
-脚本通过 uv 安装打包依赖，用 PyInstaller 生成目录式运行包和 ZIP，输出在 `dist/`。完整版首次打包需要下载 Chromium，轻量版无需下载。
+脚本通过 uv 安装打包依赖，用 PyInstaller 生成目录式运行包和 ZIP，输出在 `dist/`，文件名版本号自动读取项目版本。完整版首次打包需要下载 Chromium，轻量版无需下载。
 图标来自项目的 `icon.jpg`，打包时转成 ICO；本地 HTML 界面和浏览器驱动会一起打包。
 
 解压后双击 `HumbleKeyManager.exe`，保留旁边的 `_internal` 文件夹。轻量版需要本机 Edge，完整版使用附带 Chromium。运行包包含 Python，无需用户另装 Python 或 uv。
